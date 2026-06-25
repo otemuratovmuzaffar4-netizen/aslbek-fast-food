@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aslbek Fast Food</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:#f5f5f5;
+}
+
+header{
+background:linear-gradient(135deg,#ff5a00,#ffcc00);
+color:white;
+padding:20px 40px;
+position:sticky;
+top:0;
+z-index:999;
+box-shadow:0 4px 15px rgba(0,0,0,.15);
+}
+
+header h1{
+font-size:34px;
+}
+
+.phone{
+margin-top:5px;
+font-size:15px;
+}
+
+.hero{
+padding:70px 20px;
+text-align:center;
+background:linear-gradient(135deg,#ff6b00,#ffb300);
+color:white;
+}
+
+.hero h2{
+font-size:50px;
+margin-bottom:10px;
+}
+
+.hero p{
+font-size:18px;
+}
+
+.discount{
+margin-top:20px;
+display:inline-block;
+background:white;
+color:#ff5a00;
+padding:15px 25px;
+border-radius:12px;
+font-weight:bold;
+font-size:18px;
+}
+
+.main{
+display:grid;
+grid-template-columns:250px 1fr 350px;
+gap:20px;
+padding:20px;
+}
+
+.sidebar,
+.products-section,
+.cart-section{
+background:white;
+border-radius:18px;
+padding:20px;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+}
+
+.category-btn{
+width:100%;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#ff5a00;
+color:white;
+font-size:16px;
+margin-bottom:10px;
+cursor:pointer;
+transition:.3s;
+}
+
+.category-btn:hover{
+background:#e34f00;
+}
+
+.products-grid{
+display:grid;
+grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+gap:18px;
+}
+
+.product-card{
+background:white;
+border-radius:16px;
+overflow:hidden;
+box-shadow:0 4px 15px rgba(0,0,0,.1);
+cursor:pointer;
+transition:.3s;
+}
+
+.product-card:hover{
+transform:translateY(-5px);
+}
+
+.product-card img{
+width:100%;
+height:170px;
+object-fit:cover;
+}
+
+.product-info{
+padding:15px;
+}
+
+.product-name{
+font-size:18px;
+font-weight:600;
+}
+
+.product-price{
+color:#ff5a00;
+font-weight:bold;
+margin-top:8px;
+}
+
+.cart-items{
+margin-top:15px;
+}
+
+.cart-items li{
+margin-bottom:8px;
+}
+
+.total{
+margin-top:15px;
+font-size:22px;
+font-weight:bold;
+}
+
+.order-input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border:1px solid #ccc;
+border-radius:10px;
+}
+
+.order-btn{
+width:100%;
+padding:14px;
+margin-top:12px;
+background:#ff5a00;
+border:none;
+border-radius:10px;
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.order-btn:hover{
+background:#e34f00;
+}
+
+footer{
+margin-top:30px;
+background:#222;
+color:white;
+padding:40px;
+}
+
+.footer-grid{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:30px;
+}
+
+.footer-title{
+font-size:22px;
+margin-bottom:15px;
+}
+
+footer p{
+margin-bottom:8px;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.7);
+justify-content:center;
+align-items:center;
+z-index:9999;
+}
+
+.modal-content{
+background:white;
+width:700px;
+max-width:95%;
+border-radius:20px;
+overflow:hidden;
+}
+
+.modal-content img{
+width:100%;
+height:300px;
+object-fit:cover;
+}
+
+.modal-body{
+padding:20px;
+}
+
+.close-btn{
+float:right;
+cursor:pointer;
+font-size:30px;
+}
+
+.add-btn{
+margin-top:15px;
+padding:14px 25px;
+border:none;
+background:#ff5a00;
+color:white;
+border-radius:10px;
+cursor:pointer;
+}
+
+@media(max-width:1100px){
+
+.main{
+grid-template-columns:1fr;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍔 Aslbek Fast Food</h1>
+<div class="phone">📞 +998 94 198 76 70</div>
+</header>
+
+<section class="hero">
+
+<h2>⚡ Tez • 🍟 Mazali • 🚚 Yetkazib Berish</h2>
+
+<p>
+Har kuni yangi taomlar va katta chegirmalar
+</p>
+
+<div class="discount">
+🎁 Ketma-ket 3 ta buyurtmadan keyin 15% chegirma
+</div>
+
+</section>
+
+<div class="main">
+
+<div class="sidebar">
+
+<h2>📋 Menyu</h2>
+
+<br>
+
+<button class="category-btn">🍔 Burgerlar</button>
+<button class="category-btn">🌯 Lavashlar</button>
+<button class="category-btn">🍕 Pitsalar</button>
+<button class="category-btn">🥤 Ichimliklar</button>
+<button class="category-btn">🍰 Shirinliklar</button>
+
+</div>
+
+<div class="products-section">
+
+<h2>🍽 Mahsulotlar</h2>
+
+<br>
+
+<div id="products" class="products-grid">
+
+</div>
+
+</div>
+
+<div class="cart-section">
+
+<h2>🛒 Korzinka</h2>
+
+<ul id="cartItems" class="cart-items"></ul>
+
+<div class="total">
+💰 Jami:
+<span id="totalPrice">0</span>
+so'm
+</div>
+
+<input class="order-input" placeholder="Ismingiz">
+
+<input class="order-input" placeholder="Telefon raqamingiz">
+
+<textarea class="order-input"
+placeholder="Manzil"></textarea>
+
+<button class="order-btn">
+✅ Buyurtma berish
+</button>
+
+</div>
+
+</div>
+
+<footer>
+
+<div class="footer-grid">
+
+<div>
+
+<h3 class="footer-title">
+📍 Filiallar
+</h3>
+
+<p>Chilonzor filiali</p>
+<p>Sergeli filiali</p>
+<p>Yunusobod filiali</p>
+<p>Yakkasaroy filiali</p>
+
+</div>
+
+<div>
+
+<h3 class="footer-title">
+💼 Ishga taklif
+</h3>
+
+<p>Kassir</p>
+<p>Kuryer</p>
+<p>Oshpaz</p>
+<p>Operator</p>
+
+</div>
+
+<div>
+
+<h3 class="footer-title">
+ℹ️ Biz haqimizda
+</h3>
+
+<p>
+Aslbek Fast Food —
+tez, mazali va sifatli
+fast-food markazi.
+</p>
+
+</div>
+
+</div>
+
+</footer>
+
+<div class="modal" id="productModal">
+
+<div class="modal-content">
+
+<div class="modal-body">
+
+<span class="close-btn">
+×
+</span>
+
+<div id="modalData"></div>
+
+</div>
+
+</div>
+
+</div>
+<script>
+
+const products = [
+
+{
+name:"Classic Burger",
+price:25000,
+weight:"350g",
+time:"15 daqiqa",
+category:"burger",
+image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900",
+desc:"Mol go'shti, pishloq va yangi sabzavotlar."
+},
+
+{
+name:"Double Burger",
+price:35000,
+weight:"500g",
+time:"18 daqiqa",
+category:"burger",
+image:"https://images.unsplash.com/photo-1550547660-d9450f859349?w=900",
+desc:"Ikki qavatli katta burger."
+},
+
+{
+name:"Cheese Burger",
+price:28000,
+weight:"370g",
+time:"15 daqiqa",
+category:"burger",
+image:"https://images.unsplash.com/photo-1571091718767-18b5b1457add?w=900",
+desc:"Ko‘p pishloqli burger."
+},
+
+{
+name:"Lavash",
+price:30000,
+weight:"420g",
+time:"12 daqiqa",
+category:"lavash",
+image:"https://images.unsplash.com/photo-1520072959219-c595dc870360?w=900",
+desc:"Tovuq go‘shtli lavash."
+},
+
+{
+name:"Mini Lavash",
+price:22000,
+weight:"300g",
+time:"10 daqiqa",
+category:"lavash",
+image:"https://images.unsplash.com/photo-1513639776629-7b61b0ac49cb?w=900",
+desc:"Yengil va mazali."
+},
+
+{
+name:"Big Lavash",
+price:38000,
+weight:"650g",
+time:"15 daqiqa",
+category:"lavash",
+image:"https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=900",
+desc:"Katta hajmli lavash."
+},
+
+{
+name:"Pepperoni Pizza",
+price:75000,
+weight:"900g",
+time:"25 daqiqa",
+category:"pizza",
+image:"https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900",
+desc:"Pepperoni va mozzarella."
+},
+
+{
+name:"Margarita Pizza",
+price:68000,
+weight:"850g",
+time:"22 daqiqa",
+category:"pizza",
+image:"https://images.unsplash.com/photo-1548365328-9f547fb0953b?w=900",
+desc:"Klassik margarita."
+},
+
+{
+name:"Supreme Pizza",
+price:85000,
+weight:"1000g",
+time:"28 daqiqa",
+category:"pizza",
+image:"https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=900",
+desc:"Maxsus premium pitsa."
+},
+
+{
+name:"Coca Cola 1L",
+price:12000,
+weight:"1L",
+time:"Tayyor",
+category:"drink",
+image:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=900",
+desc:"Muzdek Coca Cola."
+},
+
+{
+name:"Fanta 1L",
+price:12000,
+weight:"1L",
+time:"Tayyor",
+category:"drink",
+image:"https://images.unsplash.com/photo-1581006852262-e4307cf6283a?w=900",
+desc:"Apelsin ta'mi."
+},
+
+{
+name:"Pepsi 1L",
+price:12000,
+weight:"1L",
+time:"Tayyor",
+category:"drink",
+image:"https://images.unsplash.com/photo-1561758033-d89a9ad46330?w=900",
+desc:"Sovuq Pepsi."
+},
+
+{
+name:"Sharbat",
+price:10000,
+weight:"1L",
+time:"Tayyor",
+category:"drink",
+image:"https://images.unsplash.com/photo-1622483767028-3f66f32aef97?w=900",
+desc:"Mevali sharbat."
+},
+
+{
+name:"Donut",
+price:8000,
+weight:"100g",
+time:"Tayyor",
+category:"sweet",
+image:"https://images.unsplash.com/photo-1551024506-0bccd828d307?w=900",
+desc:"Shirin donut."
+},
+
+{
+name:"Muzqaymoq",
+price:15000,
+weight:"150g",
+time:"Tayyor",
+category:"sweet",
+image:"https://images.unsplash.com/photo-1563805042-7684c019e1cb?w=900",
+desc:"Vanilli muzqaymoq."
+},
+
+{
+name:"Tort",
+price:20000,
+weight:"200g",
+time:"Tayyor",
+category:"sweet",
+image:"https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=900",
+desc:"Shokoladli tort."
+}
+
+];
+
+let totalPrice = 0;
+
+const productsContainer =
+document.getElementById("products");
+
+function renderProducts(){
+
+products.forEach((item,index)=>{
+
+productsContainer.innerHTML += `
+<div class="product-card"
+onclick="showProduct(${index})">
+
+<img src="${item.image}">
+
+<div class="product-info">
+
+<div class="product-name">
+${item.name}
+</div>
+
+<div class="product-price">
+${item.price.toLocaleString()} so'm
+</div>
+
+</div>
+
+</div>
+`;
+
+});
+
+}
+
+renderProducts();
+
+function showProduct(index){
+
+const item = products[index];
+
+document.getElementById("productModal").style.display="flex";
+
+document.getElementById("modalData").innerHTML = `
+
+<img src="${item.image}">
+
+<h2 style="margin-top:15px;">
+${item.name}
+</h2>
+
+<p style="margin-top:10px;">
+${item.desc}
+</p>
+
+<p style="margin-top:10px;">
+⚖️ Og'irligi:
+<b>${item.weight}</b>
+</p>
+
+<p>
+⏱ Tayyorlanish vaqti:
+<b>${item.time}</b>
+</p>
+
+<p style="margin-top:10px;">
+💰
+<b>
+${item.price.toLocaleString()} so'm
+</b>
+</p>
+
+<button
+class="add-btn"
+onclick="addToCart(${index})">
+
+🛒 Korzinkaga qo'shish
+
+</button>
+
+`;
+
+}
+
+document.querySelector(".close-btn")
+.addEventListener("click",()=>{
+
+document.getElementById("productModal")
+.style.display="none";
+
+});
+
+window.onclick=function(e){
+
+const modal =
+document.getElementById("productModal");
+
+if(e.target===modal){
+
+modal.style.display="none";
+
+}
+
+}
+
+function addToCart(index){
+
+const item = products[index];
+
+const li =
+document.createElement("li");
+
+li.innerHTML = `
+${item.name}
+—
+${item.price.toLocaleString()} so'm
+`;
+
+document
+.getElementById("cartItems")
+.appendChild(li);
+
+totalPrice += item.price;
+
+document
+.getElementById("totalPrice")
+.innerText =
+totalPrice.toLocaleString();
+
+document
+.getElementById("productModal")
+.style.display="none";
+
+}
+
+let orderCount = 0;
+
+document
+.querySelector(".order-btn")
+.addEventListener("click",()=>{
+
+if(totalPrice===0){
+
+alert(
+"Avval mahsulot tanlang."
+);
+
+return;
+
+}
+
+orderCount++;
+
+let finalPrice = totalPrice;
+
+if(orderCount>=3){
+
+finalPrice =
+Math.floor(
+totalPrice*0.85
+);
+
+alert(
+"🎉 Sizga 15% chegirma berildi!"
+);
+
+}
+
+alert(
+
+"✅ Buyurtma qabul qilindi!\n\n" +
+
+"Buyurtma raqami: #" +
+
+Math.floor(Math.random()*99999)
+
++
+
+"\n\nJami: "
+
++
+
+finalPrice.toLocaleString()
+
++
+
+" so'm"
+
+);
+
+});
+
+</script>
+
+</body>
+</html>
